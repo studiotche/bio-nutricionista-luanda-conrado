@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://studiotche.github.io/bio-nutricionista-luanda-conrado/sitemap-index.xml
