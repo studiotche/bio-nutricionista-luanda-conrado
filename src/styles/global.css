@@ -494,7 +494,7 @@ h2 {
 .service-card p {
   margin-top: 14px;
   color: var(--muted);
-  font-size: .9rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 
@@ -528,7 +528,7 @@ h2 {
 }
 
 .about-section .section-leaves {
-  color: rgba(255, 255, 255, .17);
+  color: rgba(255, 255, 255, .08);
   -webkit-mask-position: left -20px top -10px, right -20px bottom -16px;
   mask-position: left -20px top -10px, right -20px bottom -16px;
   -webkit-mask-size: auto 400px;
@@ -557,7 +557,7 @@ h2 {
 .about-section p:not(.eyebrow) {
   position: relative;
   margin-top: 16px;
-  font-size: .98rem;
+  font-size: 1.06rem;
 }
 
 .button {
@@ -666,7 +666,7 @@ h2 {
 
 .location-card small {
   color: var(--muted);
-  font-size: .86rem;
+  font-size: .92rem;
 }
 
 .location-hours {
@@ -679,7 +679,7 @@ h2 {
 .location-hours li {
   display: grid;
   gap: 1px;
-  font-size: .9rem;
+  font-size: .96rem;
 }
 
 .location-hours span {
@@ -722,7 +722,7 @@ h2 {
   padding: 18px 2px;
   font-family: var(--display);
   font-weight: 600;
-  font-size: .98rem;
+  font-size: 1.02rem;
   line-height: 1.35;
   transition: color .3s ease;
 }
@@ -787,7 +787,7 @@ h2 {
 .faq-answer>p {
   padding-bottom: 20px;
   color: var(--muted);
-  font-size: .94rem;
+  font-size: 1rem;
 }
 
 /* ---------- Chamada final e rodapé ---------- */
@@ -803,7 +803,7 @@ h2 {
 }
 
 .contact-section .section-leaves {
-  color: rgba(181, 86, 63, .42);
+  color: rgba(181, 86, 63, .18);
   -webkit-mask-position: left -14px top -30px, right -14px bottom -34px;
   mask-position: left -14px top -30px, right -14px bottom -34px;
   -webkit-mask-size: auto 330px;
@@ -814,7 +814,7 @@ h2 {
   max-width: 280px;
   margin: 10px auto 22px;
   color: var(--muted);
-  font-size: .95rem;
+  font-size: 1.02rem;
 }
 
 .contact-section .button {
@@ -902,7 +902,7 @@ h2 {
 }
 
 .testimonials-section .section-leaves {
-  color: rgba(63, 106, 99, .26);
+  color: rgba(63, 106, 99, .12);
   -webkit-mask-position: left -20px top -12px, right -20px bottom -16px;
   mask-position: left -20px top -12px, right -20px bottom -16px;
   -webkit-mask-size: auto 400px;
@@ -945,10 +945,10 @@ h2 {
 .testimonial-track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 80%;
-  gap: 14px;
+  grid-auto-columns: 88%;
+  gap: 10px;
   margin-top: 26px;
-  padding: 10px 10% 26px;
+  padding: 10px 6% 26px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -969,7 +969,7 @@ h2 {
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 30px 24px 22px;
+  padding: 30px 26px 22px;
   border-radius: 24px;
   background: var(--paper);
   box-shadow: 0 18px 40px rgba(63, 106, 99, .14);
@@ -1012,8 +1012,8 @@ h2 {
 
 .testimonial-card blockquote p {
   font-family: var(--serif);
-  font-size: 1.12rem;
-  line-height: 1.42;
+  font-size: 1.24rem;
+  line-height: 1.4;
   color: var(--ink);
 }
 
@@ -1053,7 +1053,7 @@ h2 {
 }
 
 .testimonial-author strong {
-  font-size: .9rem;
+  font-size: .96rem;
   color: var(--ink);
 }
 
@@ -1176,7 +1176,7 @@ h2 {
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--mint);
-  font-size: .88rem;
+  font-size: .94rem;
   line-height: 1.45;
 }
 
