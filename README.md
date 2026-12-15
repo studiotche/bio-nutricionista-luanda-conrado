@@ -4,7 +4,9 @@ Página de links (bio do Instagram) estática, pensada para o celular, da **Luan
 
 Base: a bio da Sandra Fagundes ([studiotche/bio-nutricionista-sandra-fagundes](https://github.com/studiotche/bio-nutricionista-sandra-fagundes)), com a mesma estrutura de código, tokens e fontes Newsreader + DM Sans. Coluna única de até 480px; em telas largas, a bio aparece como um cartão centralizado.
 
-Novidades em relação à base: carrossel de depoimentos com rolagem lateral, botão de consulta online, quadro com as outras formas de atendimento (online e Brasília), horários por dia e tom de botão `mint`.
+Novidades em relação à base: carrossel de depoimentos (cartão central em destaque, setas, bolinhas e troca automática a cada 6 s, que pausa ao tocar e some com "reduzir movimento"), botão de consulta online, quadro com as outras formas de atendimento (online e Brasília), horários por dia e tom de botão `mint`.
+
+Decoração: no lugar do ramo e das formas da base, as seções Sobre, Depoimentos e a chamada final usam o fundo de folhas do site da Luana Dias (`folhas-esquerda/direita-luanda-conrado.webp`), aplicado como máscara CSS — a cor vem de `color` em `.section-leaves`. A forma salmão do topo leva uma folha do mesmo desenho (`folha-luanda-conrado.webp`).
 
 ## Identidade visual
 
@@ -48,6 +50,7 @@ Ficam em `public/assets/images/`:
 | Foto do topo | `hero-luanda-conrado.webp` | 960×845 |
 | Prévia de link (Open Graph) | `og-luanda-conrado.webp` | 1200×630 |
 | Favicon (monograma "LC") | `favicon-luanda-conrado.webp` | 192×192 |
+| Folhas do fundo (máscara, branco com transparência) | `folhas-esquerda-luanda-conrado.webp`, `folhas-direita-luanda-conrado.webp`, `folha-luanda-conrado.webp` | 268×752, 268×752, 375×315 |
 
 A foto do topo é a foto de perfil do Google, que só existe em 450×450. Ela foi ampliada para 960×845, então fica um pouco suave em telas de alta densidade: vale trocar por uma foto maior da Luanda quando houver (mesmo arquivo e tamanho, e ajustar `alts.hero`). Se o campo `assets.hero` ficar vazio, a página mostra o monograma "LC" no lugar.
 

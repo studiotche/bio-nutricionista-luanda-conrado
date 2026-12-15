@@ -20,6 +20,20 @@ const hasPhoto = Boolean(site.assets.hero);
 const bioLinks = links.filter((link) => link.href);
 const location = locations[0];
 
+// Iniciais para o avatar dos depoimentos (primeiro e último nome).
+const initials = (name: string) => {
+  const parts = name.split(" ").filter(Boolean);
+  return `${parts[0][0]}${parts.length > 1 ? parts[parts.length - 1][0] : ""}`.toUpperCase();
+};
+
+// "G" colorido do Google (também usado no selo do topo).
+const googleG = [
+  '<path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>',
+  '<path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>',
+  '<path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>',
+  '<path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/>',
+].join("");
+
 // Ícones dos botões (traço, herdam a cor do texto).
 const icons: Record<string, string> = {
   whatsapp:
@@ -116,18 +130,8 @@ const jsonLd = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
 
-  <!-- Desenhos da decoração (referenciados com <use>): ramo em traço e forma orgânica. -->
+  <!-- Forma orgânica do topo (referenciada com <use>). As folhas vêm de imagens usadas como máscara. -->
   <svg class="sprite" aria-hidden="true" width="0" height="0">
-    <symbol id="sprig" viewBox="0 0 60 92">
-      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M28 90C28 62 31 34 41 5"></path>
-        <path d="M29 72C18 68 11 58 11 48c10 3 17 11 18 24Z"></path>
-        <path d="M30 59c10-4 18-12 20-23-10 3-18 11-20 23Z"></path>
-        <path d="M31 46c-9-4-14-13-13-22 8 4 13 12 13 22Z"></path>
-        <path d="M34 33c9-4 15-11 16-20-9 3-15 10-16 20Z"></path>
-        <path d="M36 21c-5-4-8-11-6-18 6 4 8 11 6 18Z"></path>
-      </g>
-    </symbol>
     <symbol id="blob" viewBox="0 0 160 140" preserveAspectRatio="none">
       <path d="M34 0h126v118c-26 22-58 26-76 4-14-17-8-36-30-52C32 54 22 24 34 0Z" fill="currentColor"></path>
     </symbol>
@@ -135,7 +139,11 @@ const jsonLd = {
 
   <a class="skip-link" href="#links">Ir para os links</a>
 
-  <main class="bio" id="conteudo">
+  <main
+    class="bio"
+    id="conteudo"
+    style={`--leaves-l: url('${asset("/assets/images/folhas-esquerda-luanda-conrado.webp")}'); --leaves-r: url('${asset("/assets/images/folhas-direita-luanda-conrado.webp")}'); --leaf: url('${asset("/assets/images/folha-luanda-conrado.webp")}');`}
+  >
     <header class={`bio-hero ${hasPhoto ? "has-photo" : "has-monogram"}`}>
       {
         hasPhoto ? (
@@ -156,7 +164,7 @@ const jsonLd = {
       }
       <div class="hero-accent" aria-hidden="true">
         <svg class="hero-blob"><use href="#blob"></use></svg>
-        <svg class="hero-sprig"><use href="#sprig"></use></svg>
+        <span class="hero-leaf"></span>
       </div>
       <div class="bio-identity">
         <h1 class="bio-name">{site.name}</h1>
@@ -253,7 +261,7 @@ const jsonLd = {
     </section>
 
     <section class="about-section" id="sobre">
-      <svg class="about-sprig" aria-hidden="true"><use href="#sprig"></use></svg>
+      <span class="section-leaves" aria-hidden="true"></span>
       <p class="eyebrow eyebrow-light">{site.about.eyebrow}</p>
       <h2>
         {site.about.title.replace(site.about.titleHighlight, "")}<span class="highlight"
@@ -266,28 +274,75 @@ const jsonLd = {
       >
     </section>
 
-    <section class="bio-section testimonials-section" id="depoimentos">
-      <p class="eyebrow">Depoimentos</p>
-      <h2>Quem já passou <span class="highlight">pela consulta</span></h2>
-      <p class="testimonials-intro">
-        Trechos das avaliações no Google, onde a nota é {site.googleRating.score} com {site.googleRating.count} avaliações.
-      </p>
-      <div class="testimonial-track" tabindex="0" aria-label="Depoimentos de pacientes">
-        {
-          testimonials.map((item) => (
-            <figure class="testimonial-card">
-              <span class="testimonial-stars" aria-label="5 estrelas">★★★★★</span>
-              <blockquote>
-                <p>“{item.text}”</p>
-              </blockquote>
-              <figcaption>{item.name}</figcaption>
-            </figure>
-          ))
-        }
+    <section class="testimonials-section" id="depoimentos">
+      <span class="section-leaves" aria-hidden="true"></span>
+      <div class="testimonials-head">
+        <p class="eyebrow">Depoimentos</p>
+        <h2>Quem já passou <span class="highlight">pela consulta</span></h2>
+        <a class="rating-summary" href={site.googleProfile} target="_blank" rel="noreferrer">
+          <svg class="google-g" viewBox="0 0 24 24" aria-hidden="true" set:html={googleG} />
+          <strong>{site.googleRating.score}</strong>
+          <span class="rating-summary-stars" aria-hidden="true">★★★★★</span>
+          <span>{site.googleRating.count} avaliações</span>
+        </a>
       </div>
-      <a class="text-link" href={site.googleProfile} target="_blank" rel="noreferrer"
-        >Ler todas no Google <span aria-hidden="true">↗</span></a
+      <div
+        class="testimonial-carousel"
+        role="region"
+        aria-roledescription="carrossel"
+        aria-label="Depoimentos de pacientes"
       >
+        <div class="testimonial-track" tabindex="0">
+          {
+            testimonials.map((item, index) => (
+              <figure
+                class="testimonial-card"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} de ${testimonials.length}`}
+              >
+                <span class="testimonial-quote" aria-hidden="true">“</span>
+                <span class="testimonial-stars" aria-label="5 estrelas">★★★★★</span>
+                <blockquote>
+                  <p>{item.text}</p>
+                </blockquote>
+                <figcaption>
+                  <span class={`testimonial-avatar ${index % 2 ? "is-sage" : "is-coral"}`} aria-hidden="true">
+                    {initials(item.name)}
+                  </span>
+                  <span class="testimonial-author">
+                    <strong>{item.name}</strong>
+                    <small>Avaliação no Google</small>
+                  </span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-arrow" type="button" data-dir="-1" aria-label="Depoimento anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+          </button>
+          <div class="carousel-dots">
+            {
+              testimonials.map((_, index) => (
+                <button
+                  class="carousel-dot"
+                  type="button"
+                  data-index={index}
+                  aria-label={`Ir para o depoimento ${index + 1}`}
+                />
+              ))
+            }
+          </div>
+          <button class="carousel-arrow" type="button" data-dir="1" aria-label="Próximo depoimento">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+      <p class="testimonials-note">
+        Trechos copiados das avaliações no Google.
+        <a href={site.googleProfile} target="_blank" rel="noreferrer">Ler todas ↗</a>
+      </p>
     </section>
 
     <section class="bio-section locations-section" id="local">
@@ -357,11 +412,7 @@ const jsonLd = {
     </section>
 
     <section class="contact-section" id="contato">
-      <div class="contact-decor" aria-hidden="true">
-        <svg class="contact-blob contact-blob-olive"><use href="#blob"></use></svg>
-        <svg class="contact-sprig"><use href="#sprig"></use></svg>
-        <svg class="contact-blob contact-blob-terracotta"><use href="#blob"></use></svg>
-      </div>
+      <span class="section-leaves" aria-hidden="true"></span>
       <h2>Vamos <span class="highlight">conversar?</span></h2>
       <p>Chame no WhatsApp e escolha o melhor horário para a sua consulta.</p>
       <a class="button" href={whatsappUrl} target="_blank" rel="noreferrer"
@@ -421,6 +472,90 @@ const jsonLd = {
         floating.classList.toggle("is-hidden", entry.isIntersecting);
       });
     }).observe(topLinks);
+  }
+
+  // Carrossel de depoimentos: setas, bolinhas, cartão ativo em destaque e troca automática
+  // (pausa ao tocar, passar o mouse ou focar; desligada com "reduzir movimento").
+  const track = document.querySelector<HTMLElement>(".testimonial-track");
+  if (track) {
+    const cards = Array.from(track.querySelectorAll<HTMLElement>(".testimonial-card"));
+    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>(".carousel-dot"));
+    const carousel = track.closest<HTMLElement>(".testimonial-carousel");
+    let active = 0;
+
+    const setActive = (index: number) => {
+      active = index;
+      cards.forEach((card, i) => card.classList.toggle("is-active", i === index));
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === index);
+        dot.setAttribute("aria-current", i === index ? "true" : "false");
+      });
+    };
+
+    const goTo = (index: number) => {
+      const target = cards[(index + cards.length) % cards.length];
+      track.scrollTo({
+        left: target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2,
+        behavior: "smooth",
+      });
+    };
+
+    let frame = 0;
+    track.addEventListener(
+      "scroll",
+      () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const center = track.scrollLeft + track.clientWidth / 2;
+          let nearest = 0;
+          let best = Infinity;
+          cards.forEach((card, i) => {
+            const distance = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+            if (distance < best) {
+              best = distance;
+              nearest = i;
+            }
+          });
+          if (nearest !== active) setActive(nearest);
+        });
+      },
+      { passive: true },
+    );
+
+    document.querySelectorAll<HTMLButtonElement>(".carousel-arrow").forEach((button) => {
+      button.addEventListener("click", () => {
+        stopAuto();
+        goTo(active + Number(button.dataset.dir));
+      });
+    });
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        stopAuto();
+        goTo(Number(dot.dataset.index));
+      });
+    });
+
+    let timer = 0;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const startAuto = () => {
+      if (reduceMotion || timer) return;
+      timer = window.setInterval(() => goTo(active + 1), 6000);
+    };
+    const stopAuto = () => {
+      window.clearInterval(timer);
+      timer = 0;
+    };
+    carousel?.addEventListener("pointerenter", stopAuto);
+    carousel?.addEventListener("pointerleave", startAuto);
+    carousel?.addEventListener("focusin", stopAuto);
+    track.addEventListener("touchstart", stopAuto, { passive: true });
+
+    setActive(0);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? startAuto() : stopAuto()));
+      }, { threshold: 0.4 }).observe(track);
+    }
   }
 
   // FAQ com abertura e fechamento animados (mesmo comportamento do template dos sites).
