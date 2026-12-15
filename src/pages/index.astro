@@ -235,25 +235,15 @@ const jsonLd = {
         {
           specialties.map((specialty) => (
             <article class="service-card">
-              <div class="service-card-body">
+              <div class="service-card-head">
+                <span class="service-card-icon" aria-hidden="true">
+                  <img src={asset(specialty.icon)} alt="" width="30" height="30" loading="lazy" />
+                </span>
                 <h3>
                   {specialty.title} <span class="highlight">{specialty.titleHighlight}</span>
                 </h3>
-                <p>{specialty.text}</p>
-                <a
-                  class="service-card-link"
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${specialty.cta}: ${specialty.title} ${specialty.titleHighlight}`}
-                >
-                  {specialty.cta}
-                </a>
               </div>
-              <div class="service-card-icon" aria-hidden="true">
-                <img src={asset(specialty.icon)} alt="" width="44" height="44" loading="lazy" />
-                <span class="service-number">{specialty.number}</span>
-              </div>
+              <p>{specialty.text}</p>
             </article>
           ))
         }
@@ -339,10 +329,6 @@ const jsonLd = {
           </button>
         </div>
       </div>
-      <p class="testimonials-note">
-        Trechos copiados das avaliações no Google.
-        <a href={site.googleProfile} target="_blank" rel="noreferrer">Ler todas ↗</a>
-      </p>
     </section>
 
     <section class="bio-section locations-section" id="local">

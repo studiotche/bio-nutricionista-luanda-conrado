@@ -106,28 +106,22 @@ export const links: {
 
 export const specialties = [
   {
-    number: "01",
     icon: "/assets/images/alvo.svg",
     title: "Nutrição esportiva",
     titleHighlight: "e performance",
     text: "Alimentação para treinar, competir e se recuperar melhor, ajustada à sua modalidade, aos seus treinos e aos seus exames.",
-    cta: "Agendar",
   },
   {
-    number: "02",
     icon: "/assets/images/folha.svg",
     title: "Saúde intestinal",
     titleHighlight: "e bem-estar",
     text: "Cuidado com o intestino, a digestão e a inflamação, olhando para a sua saúde de dentro para fora.",
-    cta: "Quero cuidar",
   },
   {
-    number: "03",
     icon: "/assets/images/maca.svg",
     title: "Emagrecimento",
     titleHighlight: "sem restrição",
     text: "Reeducação alimentar com espaço para a refeição livre e o docinho, e resultados que se mantêm.",
-    cta: "Quero começar",
   },
 ] as const;
 
